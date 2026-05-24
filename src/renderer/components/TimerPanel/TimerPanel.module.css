@@ -1,0 +1,216 @@
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Active task banner */
+.activeTask {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  max-width: 320px;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  height: 20px;
+  transition: opacity var(--transition-base);
+}
+
+.activeTask.empty {
+  opacity: 0;
+}
+
+/* Drop zone + clock */
+.clockZone {
+  position: relative;
+  cursor: default;
+}
+
+.clockZoneDroppable {
+  cursor: copy;
+}
+
+.dropHint {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px dashed var(--color-accent-focus);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.dropHintActive {
+  opacity: 0.7;
+}
+
+.dropOverlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-drop-glow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.dropOverlayActive {
+  opacity: 1;
+}
+
+/* Clock face SVG */
+.clockSvg {
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.clockTrack {
+  stroke: var(--color-ring-track);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.clockProgress {
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s linear, stroke var(--transition-slow);
+}
+
+.clockCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.timeDisplay {
+  font-family: var(--font-mono);
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.phaseLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.dropLabel {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.dropLabelVisible {
+  opacity: 1;
+}
+
+/* Phase tabs */
+.phaseTabs {
+  display: flex;
+  gap: var(--space-1);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+}
+
+.phaseTab {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.phaseTab:hover {
+  color: var(--color-text-primary);
+}
+
+.phaseTabActive {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Session controls */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.primaryBtn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-focus);
+  color: #fff;
+  letter-spacing: 0.02em;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.primaryBtn:hover {
+  opacity: 0.88;
+}
+
+.primaryBtn:active {
+  transform: scale(0.97);
+}
+
+.primaryBtnBreak {
+  background: var(--color-accent-break);
+}
+
+.secondaryBtn {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.secondaryBtn:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+}
+
+/* Cycle dots */
+.cycleDots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: background var(--transition-base);
+}
+
+.dotFilled {
+  background: var(--color-accent-focus);
+}
