@@ -32,10 +32,20 @@
 .clockZone {
   position: relative;
   cursor: default;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.09));
+  transition: filter var(--transition-slow);
 }
 
 .clockZoneDroppable {
   cursor: copy;
+}
+
+.clockZoneRunning {
+  filter: drop-shadow(0 0 28px rgba(196, 149, 106, 0.35)) drop-shadow(0 6px 20px rgba(0, 0, 0, 0.08));
+}
+
+.clockZoneRunningBreak {
+  filter: drop-shadow(0 0 28px rgba(122, 158, 138, 0.35)) drop-shadow(0 6px 20px rgba(0, 0, 0, 0.08));
 }
 
 .dropHint {
@@ -72,6 +82,11 @@
   transform: rotate(-90deg);
 }
 
+.clockFace {
+  fill: var(--color-surface);
+  stroke: none;
+}
+
 .clockTrack {
   stroke: var(--color-ring-track);
   fill: none;
@@ -96,9 +111,9 @@
 
 .timeDisplay {
   font-family: var(--font-mono);
-  font-size: 36px;
+  font-size: 46px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--color-text-primary);
   line-height: 1;
 }
