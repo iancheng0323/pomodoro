@@ -4,8 +4,8 @@ import { useTimerStore } from '../../store/useTimerStore'
 import { Phase } from '../../store/types'
 import styles from './TimerPanel.module.css'
 
-const CLOCK_SIZE = 220
-const STROKE = 10
+const CLOCK_SIZE = 268
+const STROKE = 12
 const R = (CLOCK_SIZE - STROKE) / 2
 const CIRCUMFERENCE = 2 * Math.PI * R
 
@@ -43,7 +43,12 @@ export default function TimerPanel() {
       {/* Clock drop zone */}
       <div
         ref={setNodeRef}
-        className={`${styles.clockZone} ${isOver ? styles.clockZoneDroppable : ''}`}
+        className={[
+          styles.clockZone,
+          isOver ? styles.clockZoneDroppable : '',
+          status === 'running' && !isBreak ? styles.clockZoneRunning : '',
+          status === 'running' && isBreak ? styles.clockZoneRunningBreak : '',
+        ].filter(Boolean).join(' ')}
         style={{ width: CLOCK_SIZE, height: CLOCK_SIZE }}
       >
         <div className={`${styles.dropHint} ${showDropHint ? styles.dropHintActive : ''}`} />
@@ -56,6 +61,13 @@ export default function TimerPanel() {
           height={CLOCK_SIZE}
           viewBox={`0 0 ${CLOCK_SIZE} ${CLOCK_SIZE}`}
         >
+          {/* Solid face so drop-shadow applies to the full circle area */}
+          <circle
+            className={styles.clockFace}
+            cx={CLOCK_SIZE / 2}
+            cy={CLOCK_SIZE / 2}
+            r={R - STROKE / 2}
+          />
           <circle
             className={styles.clockTrack}
             cx={CLOCK_SIZE / 2}
